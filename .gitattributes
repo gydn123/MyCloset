@@ -1,0 +1,22 @@
+# Default
+* text=auto eol=lf
+
+# Windows Scripts
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Shell Scripts
+*.sh text eol=lf
+gradlew text eol=lf
+
+# Binary Files
+*.jar binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
