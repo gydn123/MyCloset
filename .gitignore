@@ -1,0 +1,72 @@
+# =========================
+# IntelliJ IDEA
+# =========================
+.idea/
+*.iml
+*.iws
+*.ipr
+.run/
+out/
+
+# =========================
+# VS Code
+# =========================
+.vscode/
+
+# =========================
+# Java / Gradle
+# =========================
+.gradle/
+build/
+target/
+*.class
+*.jar
+!gradle-wrapper.jar
+
+# =========================
+# Environment
+# =========================
+.env
+.env.*
+!.env.example
+
+application-local.yml
+application-local.yaml
+application-local.properties
+application-secret.yml
+application-secret.yaml
+
+# =========================
+# React / Node.js
+# =========================
+node_modules/
+dist/
+coverage/
+.vite/
+*.tsbuildinfo
+
+# =========================
+# Database
+# =========================
+*.mdf
+*.ldf
+*.ndf
+*.bak
+
+# =========================
+# Logs
+# =========================
+*.log
+logs/
+
+# =========================
+# OS
+# =========================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# =========================
+# Temporary
+# =========================
+/backend_old/
