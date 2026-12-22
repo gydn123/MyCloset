@@ -9,13 +9,15 @@ Axios의 baseURL은 /api다. 아래 표는 /api 뒤의 상대 경로만 표시�
 | POST | /auth/refresh | 갱신 쿠키 검증 및 교체 | 200 새 토큰 |
 | POST | /auth/logout | 갱신 세션 폐기와 쿠키 제거 | 204 |
 | GET / PUT | /me/preferences | preferenceType, regionCode, orderedStyleIds | 200 설정 |
-| GET | /catalog | 분류별 역할, 색상, 계절, 핏, 스타일 등 | 200 선택지 |
+| GET | /catalog | 3단계 분류와 소분류별 허용·기본 역할, 색상, 계절, 핏, 스타일 등 | 200 선택지 |
 | POST | /images/presign | contentType, sizeBytes | 201 uploadId, putUrl, expiresAt |
-| POST | /clothing | 등록 폼, 선택한 uploadId | 201 id |
+| GET | /products/search | brand, productCode 또는 productName | 200 items, 색상별 후보와 자동 입력 가능 속성 |
+| POST | /clothing | 등록 폼, imageType, 선택적 productToken 또는 uploadId | 201 id |
 | GET | /clothing | categoryId, colorId, season, styleId, page, size | 200 items, total, categoryCounts |
 | GET | /clothing/{id} | 소유자 확인, 이미지 조회 URL 발급 | 200 상세 |
 | PUT | /clothing/{id} | 전체 수정 폼 및 선택적 이미지 교체 | 200 상세 |
 | DELETE | /clothing/{id} | 연관 정보 정리 | 204 |
+| POST | /clothing/style-suggestions | 등록 전 속성으로 스타일 조회 | 200 제안 목록 |
 | POST | /recommendations | regionCode, 선택적 styleId | 200 추천 세션과 목록 |
 | POST | /recommendations/{sessionId}/next | 동일 조건에서 미노출 후보 조회 | 200 추가 목록 |
 
@@ -28,16 +30,23 @@ S3 전송은 putUrl로 직접 PUT한다. 이 요청에 서비스용 Authorizatio
 ```json
 {
   "name": "화이트 셔츠",
-  "categoryId": 21,
+  "categoryId": 9,
   "typeCode": "UNISEX",
-  "colorId": 2,
-  "thickness": "LIGHT",
+  "colorId": 5,
+  "thickness": 2,
+  "warmth": 2,
+  "material": "COTTON",
+  "secondaryMaterial": "POLYESTER",
+  "waterResistance": "UNKNOWN",
   "pattern": "SOLID",
+  "patternStrength": 0,
   "fit": "REGULAR",
+  "lengthCode": null,
   "roles": ["INNER", "MAIN_TOP"],
   "styleIds": [1, 2],
+  "seasonMode": "MANUAL",
   "seasons": ["SPRING", "FALL"],
-  "uploadId": 31
+  "imageType": "DEFAULT"
 }
 ```
 
@@ -74,3 +83,97 @@ S3 전송은 putUrl로 직접 PUT한다. 이 요청에 서비스용 Authorizatio
 | 503 | WEATHER_UNAVAILABLE | 날씨 조회 재시도 |
 
 조합이 없으면 200과 빈 items를 반환한다. 첫 요청의 구성 부족은 INSUFFICIENT_ITEMS, 다음 요청의 소진은 EXHAUSTED, 신발 미보유는 NO_SHOES로 구분한다.
+
+## 상품 검색과 저장
+
+예시 요청은 GET /api/products/search?brand=Example&productCode=SH-01 이다. 아래는 실제 제휴처와 무관한 테스트 데이터다.
+
+```json
+{"items":[{"productToken":"demo-white","brand":"Example","productCode":"SH-01","productName":"옥스퍼드 셔츠","categoryId":9,"colorId":5,"material":null,"secondaryMaterial":null,"waterResistance":"UNKNOWN","imageUrl":"https://example.org/white.webp"}]}
+```
+
+- 검색 결과의 productToken은 서버가 발급한 임시 선택값이다. 외부 이미지 주소는 표시용이다. 저장 시 서버는 토큰으로 상품과 색상을 검증한다.
+- POST와 PUT 모두 DEFAULT는 업로드 없이 저장한다. PRODUCT는 새 상품 선택 시 productToken을 요구한다. UPLOAD는 새 사진에 uploadId를 요구한다. 기존 사진 유지 시 소유권을 확인한 뒤 연결을 유지한다.
+- 상품 정보와 직접 사진을 함께 쓰면 productToken과 uploadId를 모두 보낼 수 있다. 최종 속성에는 사용자 수정값을 반영한다.
+- 검색 결과가 없으면 200과 빈 배열, 제공처 장애 시 503을 반환한다. 토큰 만료 시 재검색 또는 기본 이미지 저장을 안내한다.
+- 목록·상세·추천의 의류별 표시 정보에는 imageType, imageUrl, categoryId, colorId, name을 포함한다. 기본 이미지는 imageUrl이 null이다.
+
+## 분류 API 계약
+
+GET /catalog의 categories 배열은 id, parentId, depth, code, name을 제공한다. 소분류에는 allowedRoles와 defaultRoles를 제공한다. 아래 ID는 예시다.
+
+```json
+{"id":9,"parentId":7,"depth":3,"code":"OXFORD_SHIRT","fitGroup":"UPPER","lengthMode":"OPTIONAL","lengthGroup":"TOP","fixedLengthCode":null,"defaultThickness":2,"defaultWarmth":2,"name":"옥스퍼드 셔츠","allowedRoles":["INNER","MAIN_TOP","MID_LAYER"],"defaultRoles":["INNER","MAIN_TOP"]}
+```
+
+POST와 PUT은 활성 소분류의 categoryId와 사용자가 확정한 roles를 받는다. 역할은 중복 없이 한 개 이상이며 모두 허용 목록에 있어야 한다. 기장 lengthCode는 선택이다. 목록 필터는 상위 분류 선택 시 모든 하위 소분류를 포함한다.
+
+## 색상 계약
+
+GET /catalog의 colors 배열은 id, code, name, hex, quickOrder를 제공한다. POST와 PUT은 colorId 필수, secondaryColorId 선택이다. PUT에서 null은 보조색 삭제다. 상품 검색에서 색상이 불명확하면 colorId를 null로 반환하고 사용자 선택을 기다린다. 목록 색상 필터는 대표색 기준이다.
+
+## 두께와 보온성 계약 변경
+
+v0.4의 문자열 예시 LIGHT는 v0.5에서 정수 2로 변경한다. GET /catalog의 소분류는 defaultThickness와 defaultWarmth를 반환한다. 등록·전체 수정 요청과 상세 응답은 thickness와 warmth를 사용한다. 신발은 둘 다 null, 나머지는 각각 1~5 정수다. 잘못된 입력은 400 INVALID_FIELD로 반환한다. 외부 상품명에서 임의로 등급을 추론하지 않는다.
+
+## 핏 계약
+
+GET /catalog의 소분류에는 fitGroup을 포함한다. 최상위 fitGroups는 그룹별 코드와 표시명 목록이다. POST·PUT /clothing과 상세 응답은 fit 문자열 하나를 사용한다. UI는 입력을 건너뛴 경우 UNKNOWN을, NONE 그룹이면 NOT_APPLICABLE을 보낸다. 누락 또는 그룹과 맞지 않는 값은 400 INVALID_FIELD로 응답한다.
+
+## 기장 API
+
+GET /catalog는 lengthGroups와 소분류별 lengthMode, lengthGroup, fixedLengthCode를 제공한다. POST 및 전체 수정 PUT에서 lengthCode는 선택형의 사용자 입력 전용이다. 생략 또는 null은 선택 해제다. 허용 목록 밖의 코드 또는 고정·미사용 분류의 null 이외 입력은 400 INVALID_FIELD로 반환한다.
+
+상세 응답에서 lengthCode는 저장된 사용자 값, effectiveLengthCode는 표시용 계산값이다. 수정 요청에 계산값을 복사하지 않는다. 롱패딩의 응답 예시는 아래와 같다.
+
+```json
+{"lengthMode":"FIXED","lengthGroup":"OUTER","lengthCode":null,"effectiveLengthCode":"LONG"}
+```
+
+## 패턴 API
+
+GET /catalog의 patterns 배열은 code, name, defaultStrength, allowedStrengths를 제공한다. POST·PUT /clothing에 pattern은 필수다. patternStrength는 정수이며 POST에서 생략하거나 PUT에서 종류를 바꾸며 생략하면 해당 기본값을 적용한다. PUT에서 종류가 같고 강도를 생략하면 저장값을 유지한다. 명시적 null과 허용되지 않는 조합은 400 INVALID_FIELD다. 상세 응답은 두 필드를 모두 반환한다.
+
+```json
+{"pattern":"LOGO","patternStrength":3}
+```
+
+## 소재와 방수 API
+
+GET /catalog는 materials와 waterResistanceOptions를 반환한다. 각 항목은 code, name으로 구성한다. POST·전체 수정 PUT /clothing, 상품 검색과 상세 응답에서 material, secondaryMaterial, waterResistance를 사용한다. 등록·전체 수정에서 생략한 소재는 null, 생략한 방수는 UNKNOWN으로 처리한다. 수정 폼은 유지할 값을 다시 전송한다. 방수에 명시적 null, 잘못된 코드, 중복 소재, 보조 소재 단독 입력은 400 INVALID_FIELD다.
+
+## 계절 API
+
+GET /catalog는 [계절 코드와 기본값](season-options.json)을 제공한다. 상세 응답에는 seasonMode와 최종 seasons 배열을 포함한다.
+
+| 요청 | 처리 |
+|---|---|
+| POST에서 두 필드 생략 | AUTO로 등록 |
+| PUT에서 두 필드 생략 | 기존 모드 유지. AUTO는 보온성이 변경되면 다시 계산하고 MANUAL은 기존 배열 유지 |
+| seasonMode가 AUTO | 서버가 보온성으로 계산한다. 함께 보낸 seasons 배열은 사용하지 않는다 |
+| seasonMode가 MANUAL 또는 모드 없이 seasons만 전달 | 중복 없는 배열을 저장한다. 빈 배열은 직접 해제다 |
+| MANUAL에서 배열 누락, 명시적 null, 잘못된 모드 또는 직접 선택 배열의 중복·미등록 코드 | 400 INVALID_FIELD |
+
+GET /clothing?season=SPRING&season=FALL은 봄 또는 가을 의류를 조회한다. 다른 필터와는 AND로 결합한다. season을 생략하면 계절 제한이 없다. 미등록 필터 코드는 400 INVALID_FIELD다.
+
+## 의류 스타일 제안 API
+
+POST /api/clothing/style-suggestions는 저장 없이 실행한다. 기존 catalog의 ID와 핏·패턴 규칙을 검증한다. 잘못된 조합은 400 INVALID_FIELD다. 응답 순서는 제안 순위다. 점수는 내부 비교용이며 화면에는 근거만 표시한다. 아래 ID는 예시다.
+
+```json
+{"categoryId":9,"colorId":5,"fit":"REGULAR","pattern":"SOLID","patternStrength":0}
+```
+
+```json
+{"ruleVersion":"style-1","suggestions":[
+ {"styleId":1,"code":"MINIMAL","score":9,"reasons":["화이트 무지","레귤러핏"]},
+ {"styleId":6,"code":"BUSINESS_CASUAL","score":8,"reasons":["옥스퍼드 셔츠","레귤러핏"]},
+ {"styleId":9,"code":"CLASSIC","score":7,"reasons":["옥스퍼드 셔츠","무지"]}
+]}
+```
+
+기준을 넘는 후보가 없으면 200과 빈 suggestions 배열을 반환한다. 등록과 전체 수정에서는 최종 styleIds 배열을 보낸다. 빈 배열은 미지정이다. 중복 또는 비활성 ID는 거부한다. 제안 결과를 따로 저장하거나 회원 선호 API를 호출하지 않는다.
+
+## 회원 상태와 인증
+
+가입 시 email, password, nickname이 필수다. 중복 닉네임은 허용한다. 로그인과 갱신의 accessToken 유효기간은 1,800초이며 갱신 쿠키는 로그인에서 시작한 14일의 남은 기간만 사용한다. 로그인 기기별로 별도 세션을 생성한다. POST /auth/logout은 현재 로그인만 종료한다. DELETE /me는 본인 재인증 후 탈퇴로 전환하고 모든 갱신 세션을 폐기하며 성공 시 204를 반환한다. 실패한 갱신은 401, 인증된 상태에서 정지·탈퇴가 확인된 보호 요청은 403으로 처리한다. 자세한 규칙은 [회원 정책](17-account.md)을 따른다.

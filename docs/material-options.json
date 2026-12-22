@@ -1,0 +1,78 @@
+{
+  "materials": [
+    {
+      "code": "COTTON",
+      "name": "면"
+    },
+    {
+      "code": "POLYESTER",
+      "name": "폴리에스터"
+    },
+    {
+      "code": "NYLON",
+      "name": "나일론"
+    },
+    {
+      "code": "WOOL",
+      "name": "울"
+    },
+    {
+      "code": "CASHMERE",
+      "name": "캐시미어"
+    },
+    {
+      "code": "LINEN",
+      "name": "린넨"
+    },
+    {
+      "code": "DENIM",
+      "name": "데님"
+    },
+    {
+      "code": "LEATHER",
+      "name": "가죽"
+    },
+    {
+      "code": "SUEDE",
+      "name": "스웨이드"
+    },
+    {
+      "code": "SILK",
+      "name": "실크"
+    },
+    {
+      "code": "ACRYLIC",
+      "name": "아크릴"
+    },
+    {
+      "code": "RAYON",
+      "name": "레이온"
+    },
+    {
+      "code": "FLEECE",
+      "name": "플리스"
+    },
+    {
+      "code": "OTHER",
+      "name": "기타"
+    }
+  ],
+  "waterResistanceOptions": [
+    {
+      "code": "UNKNOWN",
+      "name": "모름"
+    },
+    {
+      "code": "NONE",
+      "name": "방수 기능 없음"
+    },
+    {
+      "code": "WATER_REPELLENT",
+      "name": "발수·생활방수"
+    },
+    {
+      "code": "WATERPROOF",
+      "name": "방수"
+    }
+  ]
+}

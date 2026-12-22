@@ -1,0 +1,649 @@
+{
+  "lengthGroups": {
+    "TOP": {
+      "CROP": "크롭",
+      "SEMI_CROP": "세미크롭",
+      "REGULAR": "레귤러",
+      "LONG": "롱"
+    },
+    "OUTER": {
+      "SHORT": "숏",
+      "MIDDLE": "미들",
+      "LONG": "롱",
+      "MAXI": "맥시"
+    },
+    "PANTS": {
+      "SHORT": "숏",
+      "ANKLE": "앵클",
+      "REGULAR": "레귤러",
+      "LONG": "롱"
+    },
+    "SKIRT_DRESS": {
+      "MINI": "미니",
+      "MIDI": "미디",
+      "LONG": "롱"
+    }
+  },
+  "categories": [
+    {
+      "path": [
+        "상의",
+        "티셔츠",
+        "반팔티"
+      ],
+      "lengthMode": "OPTIONAL",
+      "lengthGroup": "TOP",
+      "fixedLengthCode": null
+    },
+    {
+      "path": [
+        "상의",
+        "티셔츠",
+        "긴팔티"
+      ],
+      "lengthMode": "OPTIONAL",
+      "lengthGroup": "TOP",
+      "fixedLengthCode": null
+    },
+    {
+      "path": [
+        "상의",
+        "티셔츠",
+        "민소매"
+      ],
+      "lengthMode": "OPTIONAL",
+      "lengthGroup": "TOP",
+      "fixedLengthCode": null
+    },
+    {
+      "path": [
+        "상의",
+        "티셔츠",
+        "폴로티"
+      ],
+      "lengthMode": "OPTIONAL",
+      "lengthGroup": "TOP",
+      "fixedLengthCode": null
+    },
+    {
+      "path": [
+        "상의",
+        "셔츠",
+        "기본 셔츠"
+      ],
+      "lengthMode": "OPTIONAL",
+      "lengthGroup": "TOP",
+      "fixedLengthCode": null
+    },
+    {
+      "path": [
+        "상의",
+        "셔츠",
+        "옥스퍼드 셔츠"
+      ],
+      "lengthMode": "OPTIONAL",
+      "lengthGroup": "TOP",
+      "fixedLengthCode": null
+    },
+    {
+      "path": [
+        "상의",
+        "셔츠",
+        "데님 셔츠"
+      ],
+      "lengthMode": "OPTIONAL",
+      "lengthGroup": "TOP",
+      "fixedLengthCode": null
+    },
+    {
+      "path": [
+        "상의",
+        "셔츠",
+        "오버셔츠"
+      ],
+      "lengthMode": "OPTIONAL",
+      "lengthGroup": "TOP",
+      "fixedLengthCode": null
+    },
+    {
+      "path": [
+        "상의",
+        "니트",
+        "라운드넥"
+      ],
+      "lengthMode": "OPTIONAL",
+      "lengthGroup": "TOP",
+      "fixedLengthCode": null
+    },
+    {
+      "path": [
+        "상의",
+        "니트",
+        "브이넥"
+      ],
+      "lengthMode": "OPTIONAL",
+      "lengthGroup": "TOP",
+      "fixedLengthCode": null
+    },
+    {
+      "path": [
+        "상의",
+        "니트",
+        "터틀넥"
+      ],
+      "lengthMode": "OPTIONAL",
+      "lengthGroup": "TOP",
+      "fixedLengthCode": null
+    },
+    {
+      "path": [
+        "상의",
+        "니트",
+        "니트 베스트"
+      ],
+      "lengthMode": "OPTIONAL",
+      "lengthGroup": "TOP",
+      "fixedLengthCode": null
+    },
+    {
+      "path": [
+        "상의",
+        "스웨트",
+        "맨투맨"
+      ],
+      "lengthMode": "OPTIONAL",
+      "lengthGroup": "TOP",
+      "fixedLengthCode": null
+    },
+    {
+      "path": [
+        "상의",
+        "스웨트",
+        "후드티"
+      ],
+      "lengthMode": "OPTIONAL",
+      "lengthGroup": "TOP",
+      "fixedLengthCode": null
+    },
+    {
+      "path": [
+        "상의",
+        "스웨트",
+        "후드집업"
+      ],
+      "lengthMode": "OPTIONAL",
+      "lengthGroup": "TOP",
+      "fixedLengthCode": null
+    },
+    {
+      "path": [
+        "상의",
+        "가디건",
+        "기본 가디건"
+      ],
+      "lengthMode": "OPTIONAL",
+      "lengthGroup": "TOP",
+      "fixedLengthCode": null
+    },
+    {
+      "path": [
+        "상의",
+        "가디건",
+        "집업 가디건"
+      ],
+      "lengthMode": "OPTIONAL",
+      "lengthGroup": "TOP",
+      "fixedLengthCode": null
+    },
+    {
+      "path": [
+        "아우터",
+        "코트",
+        "싱글코트"
+      ],
+      "lengthMode": "OPTIONAL",
+      "lengthGroup": "OUTER",
+      "fixedLengthCode": null
+    },
+    {
+      "path": [
+        "아우터",
+        "코트",
+        "더블코트"
+      ],
+      "lengthMode": "OPTIONAL",
+      "lengthGroup": "OUTER",
+      "fixedLengthCode": null
+    },
+    {
+      "path": [
+        "아우터",
+        "코트",
+        "더플코트"
+      ],
+      "lengthMode": "OPTIONAL",
+      "lengthGroup": "OUTER",
+      "fixedLengthCode": null
+    },
+    {
+      "path": [
+        "아우터",
+        "코트",
+        "트렌치코트"
+      ],
+      "lengthMode": "OPTIONAL",
+      "lengthGroup": "OUTER",
+      "fixedLengthCode": null
+    },
+    {
+      "path": [
+        "아우터",
+        "자켓",
+        "블레이저"
+      ],
+      "lengthMode": "OPTIONAL",
+      "lengthGroup": "OUTER",
+      "fixedLengthCode": null
+    },
+    {
+      "path": [
+        "아우터",
+        "자켓",
+        "데님자켓"
+      ],
+      "lengthMode": "OPTIONAL",
+      "lengthGroup": "OUTER",
+      "fixedLengthCode": null
+    },
+    {
+      "path": [
+        "아우터",
+        "자켓",
+        "가죽자켓"
+      ],
+      "lengthMode": "OPTIONAL",
+      "lengthGroup": "OUTER",
+      "fixedLengthCode": null
+    },
+    {
+      "path": [
+        "아우터",
+        "자켓",
+        "봄버자켓"
+      ],
+      "lengthMode": "OPTIONAL",
+      "lengthGroup": "OUTER",
+      "fixedLengthCode": null
+    },
+    {
+      "path": [
+        "아우터",
+        "패딩",
+        "숏패딩"
+      ],
+      "lengthMode": "FIXED",
+      "lengthGroup": "OUTER",
+      "fixedLengthCode": "SHORT"
+    },
+    {
+      "path": [
+        "아우터",
+        "패딩",
+        "롱패딩"
+      ],
+      "lengthMode": "FIXED",
+      "lengthGroup": "OUTER",
+      "fixedLengthCode": "LONG"
+    },
+    {
+      "path": [
+        "아우터",
+        "패딩",
+        "경량패딩"
+      ],
+      "lengthMode": "OPTIONAL",
+      "lengthGroup": "OUTER",
+      "fixedLengthCode": null
+    },
+    {
+      "path": [
+        "아우터",
+        "점퍼",
+        "바람막이"
+      ],
+      "lengthMode": "OPTIONAL",
+      "lengthGroup": "OUTER",
+      "fixedLengthCode": null
+    },
+    {
+      "path": [
+        "아우터",
+        "점퍼",
+        "야상"
+      ],
+      "lengthMode": "OPTIONAL",
+      "lengthGroup": "OUTER",
+      "fixedLengthCode": null
+    },
+    {
+      "path": [
+        "아우터",
+        "점퍼",
+        "플리스"
+      ],
+      "lengthMode": "OPTIONAL",
+      "lengthGroup": "OUTER",
+      "fixedLengthCode": null
+    },
+    {
+      "path": [
+        "하의",
+        "데님",
+        "일반 데님"
+      ],
+      "lengthMode": "OPTIONAL",
+      "lengthGroup": "PANTS",
+      "fixedLengthCode": null
+    },
+    {
+      "path": [
+        "하의",
+        "데님",
+        "생지 데님"
+      ],
+      "lengthMode": "OPTIONAL",
+      "lengthGroup": "PANTS",
+      "fixedLengthCode": null
+    },
+    {
+      "path": [
+        "하의",
+        "데님",
+        "워싱 데님"
+      ],
+      "lengthMode": "OPTIONAL",
+      "lengthGroup": "PANTS",
+      "fixedLengthCode": null
+    },
+    {
+      "path": [
+        "하의",
+        "슬랙스",
+        "일반 슬랙스"
+      ],
+      "lengthMode": "OPTIONAL",
+      "lengthGroup": "PANTS",
+      "fixedLengthCode": null
+    },
+    {
+      "path": [
+        "하의",
+        "슬랙스",
+        "밴딩 슬랙스"
+      ],
+      "lengthMode": "OPTIONAL",
+      "lengthGroup": "PANTS",
+      "fixedLengthCode": null
+    },
+    {
+      "path": [
+        "하의",
+        "코튼 팬츠",
+        "치노팬츠"
+      ],
+      "lengthMode": "OPTIONAL",
+      "lengthGroup": "PANTS",
+      "fixedLengthCode": null
+    },
+    {
+      "path": [
+        "하의",
+        "코튼 팬츠",
+        "카고팬츠"
+      ],
+      "lengthMode": "OPTIONAL",
+      "lengthGroup": "PANTS",
+      "fixedLengthCode": null
+    },
+    {
+      "path": [
+        "하의",
+        "트레이닝",
+        "스웨트팬츠"
+      ],
+      "lengthMode": "OPTIONAL",
+      "lengthGroup": "PANTS",
+      "fixedLengthCode": null
+    },
+    {
+      "path": [
+        "하의",
+        "트레이닝",
+        "조거팬츠"
+      ],
+      "lengthMode": "OPTIONAL",
+      "lengthGroup": "PANTS",
+      "fixedLengthCode": null
+    },
+    {
+      "path": [
+        "하의",
+        "반바지",
+        "데님 쇼츠"
+      ],
+      "lengthMode": "FIXED",
+      "lengthGroup": "PANTS",
+      "fixedLengthCode": "SHORT"
+    },
+    {
+      "path": [
+        "하의",
+        "반바지",
+        "코튼 쇼츠"
+      ],
+      "lengthMode": "FIXED",
+      "lengthGroup": "PANTS",
+      "fixedLengthCode": "SHORT"
+    },
+    {
+      "path": [
+        "하의",
+        "반바지",
+        "버뮤다팬츠"
+      ],
+      "lengthMode": "FIXED",
+      "lengthGroup": "PANTS",
+      "fixedLengthCode": "SHORT"
+    },
+    {
+      "path": [
+        "하의",
+        "스커트",
+        "미니"
+      ],
+      "lengthMode": "FIXED",
+      "lengthGroup": "SKIRT_DRESS",
+      "fixedLengthCode": "MINI"
+    },
+    {
+      "path": [
+        "하의",
+        "스커트",
+        "미디"
+      ],
+      "lengthMode": "FIXED",
+      "lengthGroup": "SKIRT_DRESS",
+      "fixedLengthCode": "MIDI"
+    },
+    {
+      "path": [
+        "하의",
+        "스커트",
+        "롱"
+      ],
+      "lengthMode": "FIXED",
+      "lengthGroup": "SKIRT_DRESS",
+      "fixedLengthCode": "LONG"
+    },
+    {
+      "path": [
+        "신발",
+        "운동화",
+        "스니커즈"
+      ],
+      "lengthMode": "NONE",
+      "lengthGroup": null,
+      "fixedLengthCode": null
+    },
+    {
+      "path": [
+        "신발",
+        "운동화",
+        "러닝화"
+      ],
+      "lengthMode": "NONE",
+      "lengthGroup": null,
+      "fixedLengthCode": null
+    },
+    {
+      "path": [
+        "신발",
+        "운동화",
+        "캔버스화"
+      ],
+      "lengthMode": "NONE",
+      "lengthGroup": null,
+      "fixedLengthCode": null
+    },
+    {
+      "path": [
+        "신발",
+        "구두",
+        "더비슈즈"
+      ],
+      "lengthMode": "NONE",
+      "lengthGroup": null,
+      "fixedLengthCode": null
+    },
+    {
+      "path": [
+        "신발",
+        "구두",
+        "로퍼"
+      ],
+      "lengthMode": "NONE",
+      "lengthGroup": null,
+      "fixedLengthCode": null
+    },
+    {
+      "path": [
+        "신발",
+        "구두",
+        "옥스퍼드화"
+      ],
+      "lengthMode": "NONE",
+      "lengthGroup": null,
+      "fixedLengthCode": null
+    },
+    {
+      "path": [
+        "신발",
+        "부츠",
+        "첼시부츠"
+      ],
+      "lengthMode": "NONE",
+      "lengthGroup": null,
+      "fixedLengthCode": null
+    },
+    {
+      "path": [
+        "신발",
+        "부츠",
+        "워커"
+      ],
+      "lengthMode": "NONE",
+      "lengthGroup": null,
+      "fixedLengthCode": null
+    },
+    {
+      "path": [
+        "신발",
+        "샌들",
+        "샌들"
+      ],
+      "lengthMode": "NONE",
+      "lengthGroup": null,
+      "fixedLengthCode": null
+    },
+    {
+      "path": [
+        "신발",
+        "샌들",
+        "슬리퍼"
+      ],
+      "lengthMode": "NONE",
+      "lengthGroup": null,
+      "fixedLengthCode": null
+    },
+    {
+      "path": [
+        "신발",
+        "샌들",
+        "쪼리"
+      ],
+      "lengthMode": "NONE",
+      "lengthGroup": null,
+      "fixedLengthCode": null
+    },
+    {
+      "path": [
+        "일체형",
+        "원피스",
+        "미니"
+      ],
+      "lengthMode": "FIXED",
+      "lengthGroup": "SKIRT_DRESS",
+      "fixedLengthCode": "MINI"
+    },
+    {
+      "path": [
+        "일체형",
+        "원피스",
+        "미디"
+      ],
+      "lengthMode": "FIXED",
+      "lengthGroup": "SKIRT_DRESS",
+      "fixedLengthCode": "MIDI"
+    },
+    {
+      "path": [
+        "일체형",
+        "원피스",
+        "롱"
+      ],
+      "lengthMode": "FIXED",
+      "lengthGroup": "SKIRT_DRESS",
+      "fixedLengthCode": "LONG"
+    },
+    {
+      "path": [
+        "일체형",
+        "점프슈트",
+        "점프슈트"
+      ],
+      "lengthMode": "NONE",
+      "lengthGroup": null,
+      "fixedLengthCode": null
+    },
+    {
+      "path": [
+        "일체형",
+        "점프슈트",
+        "오버롤"
+      ],
+      "lengthMode": "NONE",
+      "lengthGroup": null,
+      "fixedLengthCode": null
+    }
+  ]
+}

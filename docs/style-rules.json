@@ -1,0 +1,971 @@
+{
+  "version": "style-1",
+  "threshold": 5,
+  "limit": 3,
+  "bonuses": {
+    "fit": 2,
+    "pattern": 2,
+    "hueGroup": 1
+  },
+  "styles": {
+    "MINIMAL": {
+      "name": "미니멀",
+      "fits": [
+        "REGULAR",
+        "SEMI_OVER",
+        "STRAIGHT",
+        "SEMI_WIDE",
+        "H_LINE"
+      ],
+      "patterns": [
+        "SOLID"
+      ],
+      "strengthRange": [
+        0,
+        0
+      ],
+      "hueGroups": [
+        "NEUTRAL",
+        "EARTH"
+      ]
+    },
+    "CASUAL": {
+      "name": "캐주얼",
+      "fits": [
+        "REGULAR",
+        "LOOSE",
+        "STRAIGHT",
+        "WIDE",
+        "A_LINE"
+      ],
+      "patterns": [
+        "STRIPE",
+        "CHECK",
+        "LOGO"
+      ],
+      "strengthRange": [
+        1,
+        2
+      ],
+      "hueGroups": [
+        "BLUE",
+        "EARTH"
+      ]
+    },
+    "STREET": {
+      "name": "스트릿",
+      "fits": [
+        "OVER",
+        "LOOSE",
+        "WIDE",
+        "BALLOON"
+      ],
+      "patterns": [
+        "GRAPHIC",
+        "LOGO",
+        "CAMOUFLAGE",
+        "ANIMAL"
+      ],
+      "strengthRange": [
+        2,
+        3
+      ],
+      "hueGroups": [
+        "RED",
+        "PURPLE",
+        "WARM"
+      ]
+    },
+    "FORMAL": {
+      "name": "포멀",
+      "fits": [
+        "SLIM",
+        "REGULAR",
+        "STRAIGHT",
+        "H_LINE"
+      ],
+      "patterns": [
+        "SOLID",
+        "STRIPE"
+      ],
+      "strengthRange": [
+        0,
+        1
+      ],
+      "hueGroups": [
+        "NEUTRAL",
+        "BLUE"
+      ]
+    },
+    "AMEKAJI": {
+      "name": "아메카지",
+      "fits": [
+        "REGULAR",
+        "SEMI_OVER",
+        "STRAIGHT",
+        "WIDE"
+      ],
+      "patterns": [
+        "CHECK",
+        "STRIPE",
+        "CAMOUFLAGE"
+      ],
+      "strengthRange": [
+        1,
+        3
+      ],
+      "hueGroups": [
+        "BLUE",
+        "GREEN",
+        "EARTH"
+      ]
+    },
+    "BUSINESS_CASUAL": {
+      "name": "비즈니스 캐주얼",
+      "fits": [
+        "SLIM",
+        "REGULAR",
+        "STRAIGHT",
+        "TAPERED",
+        "H_LINE"
+      ],
+      "patterns": [
+        "SOLID",
+        "STRIPE",
+        "CHECK"
+      ],
+      "strengthRange": [
+        0,
+        2
+      ],
+      "hueGroups": [
+        "NEUTRAL",
+        "BLUE"
+      ]
+    },
+    "SPORTY": {
+      "name": "스포티",
+      "fits": [
+        "REGULAR",
+        "LOOSE",
+        "TAPERED"
+      ],
+      "patterns": [
+        "LOGO",
+        "GRAPHIC",
+        "GEOMETRIC"
+      ],
+      "strengthRange": [
+        1,
+        3
+      ],
+      "hueGroups": [
+        "BLUE",
+        "GREEN",
+        "WARM"
+      ]
+    },
+    "FEMININE": {
+      "name": "페미닌",
+      "fits": [
+        "SLIM",
+        "LOOSE",
+        "A_LINE",
+        "FLARE"
+      ],
+      "patterns": [
+        "FLORAL",
+        "DOT"
+      ],
+      "strengthRange": [
+        1,
+        3
+      ],
+      "hueGroups": [
+        "RED",
+        "PURPLE"
+      ]
+    },
+    "CLASSIC": {
+      "name": "클래식",
+      "fits": [
+        "REGULAR",
+        "STRAIGHT",
+        "H_LINE"
+      ],
+      "patterns": [
+        "SOLID",
+        "CHECK",
+        "ARGYLE",
+        "STRIPE"
+      ],
+      "strengthRange": [
+        0,
+        2
+      ],
+      "hueGroups": [
+        "NEUTRAL",
+        "EARTH",
+        "BLUE"
+      ]
+    }
+  },
+  "categories": [
+    {
+      "path": [
+        "상의",
+        "티셔츠",
+        "반팔티"
+      ],
+      "base": {
+        "CASUAL": 4,
+        "MINIMAL": 3,
+        "STREET": 2,
+        "SPORTY": 1
+      }
+    },
+    {
+      "path": [
+        "상의",
+        "티셔츠",
+        "긴팔티"
+      ],
+      "base": {
+        "CASUAL": 4,
+        "MINIMAL": 3,
+        "STREET": 2,
+        "SPORTY": 1
+      }
+    },
+    {
+      "path": [
+        "상의",
+        "티셔츠",
+        "민소매"
+      ],
+      "base": {
+        "SPORTY": 4,
+        "CASUAL": 3,
+        "STREET": 2,
+        "FEMININE": 1
+      }
+    },
+    {
+      "path": [
+        "상의",
+        "티셔츠",
+        "폴로티"
+      ],
+      "base": {
+        "CASUAL": 4,
+        "BUSINESS_CASUAL": 3,
+        "CLASSIC": 2,
+        "MINIMAL": 1
+      }
+    },
+    {
+      "path": [
+        "상의",
+        "셔츠",
+        "기본 셔츠"
+      ],
+      "base": {
+        "BUSINESS_CASUAL": 4,
+        "MINIMAL": 3,
+        "CLASSIC": 2,
+        "FORMAL": 1
+      }
+    },
+    {
+      "path": [
+        "상의",
+        "셔츠",
+        "옥스퍼드 셔츠"
+      ],
+      "base": {
+        "MINIMAL": 4,
+        "BUSINESS_CASUAL": 3,
+        "CLASSIC": 2,
+        "CASUAL": 1
+      }
+    },
+    {
+      "path": [
+        "상의",
+        "셔츠",
+        "데님 셔츠"
+      ],
+      "base": {
+        "AMEKAJI": 4,
+        "CASUAL": 3,
+        "MINIMAL": 2
+      }
+    },
+    {
+      "path": [
+        "상의",
+        "셔츠",
+        "오버셔츠"
+      ],
+      "base": {
+        "STREET": 4,
+        "CASUAL": 3,
+        "AMEKAJI": 2
+      }
+    },
+    {
+      "path": [
+        "상의",
+        "니트",
+        "라운드넥"
+      ],
+      "base": {
+        "MINIMAL": 4,
+        "CASUAL": 3,
+        "CLASSIC": 2,
+        "BUSINESS_CASUAL": 1
+      }
+    },
+    {
+      "path": [
+        "상의",
+        "니트",
+        "브이넥"
+      ],
+      "base": {
+        "CLASSIC": 4,
+        "BUSINESS_CASUAL": 3,
+        "MINIMAL": 2,
+        "FEMININE": 1
+      }
+    },
+    {
+      "path": [
+        "상의",
+        "니트",
+        "터틀넥"
+      ],
+      "base": {
+        "MINIMAL": 4,
+        "CLASSIC": 3,
+        "BUSINESS_CASUAL": 2
+      }
+    },
+    {
+      "path": [
+        "상의",
+        "니트",
+        "니트 베스트"
+      ],
+      "base": {
+        "CLASSIC": 4,
+        "BUSINESS_CASUAL": 3,
+        "CASUAL": 2
+      }
+    },
+    {
+      "path": [
+        "상의",
+        "스웨트",
+        "맨투맨"
+      ],
+      "base": {
+        "CASUAL": 4,
+        "STREET": 3,
+        "SPORTY": 2
+      }
+    },
+    {
+      "path": [
+        "상의",
+        "스웨트",
+        "후드티"
+      ],
+      "base": {
+        "STREET": 4,
+        "CASUAL": 3,
+        "SPORTY": 2
+      }
+    },
+    {
+      "path": [
+        "상의",
+        "스웨트",
+        "후드집업"
+      ],
+      "base": {
+        "SPORTY": 4,
+        "CASUAL": 3,
+        "STREET": 2
+      }
+    },
+    {
+      "path": [
+        "상의",
+        "가디건",
+        "기본 가디건"
+      ],
+      "base": {
+        "CASUAL": 4,
+        "CLASSIC": 3,
+        "MINIMAL": 2,
+        "FEMININE": 1
+      }
+    },
+    {
+      "path": [
+        "상의",
+        "가디건",
+        "집업 가디건"
+      ],
+      "base": {
+        "CASUAL": 4,
+        "SPORTY": 3,
+        "MINIMAL": 2
+      }
+    },
+    {
+      "path": [
+        "아우터",
+        "코트",
+        "싱글코트"
+      ],
+      "base": {
+        "MINIMAL": 4,
+        "CLASSIC": 3,
+        "BUSINESS_CASUAL": 2,
+        "FORMAL": 1
+      }
+    },
+    {
+      "path": [
+        "아우터",
+        "코트",
+        "더블코트"
+      ],
+      "base": {
+        "CLASSIC": 4,
+        "FORMAL": 3,
+        "BUSINESS_CASUAL": 2,
+        "MINIMAL": 1
+      }
+    },
+    {
+      "path": [
+        "아우터",
+        "코트",
+        "더플코트"
+      ],
+      "base": {
+        "CASUAL": 4,
+        "CLASSIC": 3,
+        "AMEKAJI": 2
+      }
+    },
+    {
+      "path": [
+        "아우터",
+        "코트",
+        "트렌치코트"
+      ],
+      "base": {
+        "CLASSIC": 4,
+        "BUSINESS_CASUAL": 3,
+        "MINIMAL": 2,
+        "FEMININE": 1
+      }
+    },
+    {
+      "path": [
+        "아우터",
+        "자켓",
+        "블레이저"
+      ],
+      "base": {
+        "BUSINESS_CASUAL": 4,
+        "FORMAL": 3,
+        "MINIMAL": 2,
+        "CLASSIC": 1
+      }
+    },
+    {
+      "path": [
+        "아우터",
+        "자켓",
+        "데님자켓"
+      ],
+      "base": {
+        "AMEKAJI": 4,
+        "CASUAL": 3,
+        "STREET": 2
+      }
+    },
+    {
+      "path": [
+        "아우터",
+        "자켓",
+        "가죽자켓"
+      ],
+      "base": {
+        "STREET": 4,
+        "CASUAL": 3,
+        "MINIMAL": 2
+      }
+    },
+    {
+      "path": [
+        "아우터",
+        "자켓",
+        "봄버자켓"
+      ],
+      "base": {
+        "STREET": 4,
+        "CASUAL": 3,
+        "AMEKAJI": 2
+      }
+    },
+    {
+      "path": [
+        "아우터",
+        "패딩",
+        "숏패딩"
+      ],
+      "base": {
+        "CASUAL": 4,
+        "SPORTY": 3,
+        "STREET": 2
+      }
+    },
+    {
+      "path": [
+        "아우터",
+        "패딩",
+        "롱패딩"
+      ],
+      "base": {
+        "SPORTY": 4,
+        "CASUAL": 3,
+        "MINIMAL": 2
+      }
+    },
+    {
+      "path": [
+        "아우터",
+        "패딩",
+        "경량패딩"
+      ],
+      "base": {
+        "SPORTY": 4,
+        "CASUAL": 3,
+        "MINIMAL": 2
+      }
+    },
+    {
+      "path": [
+        "아우터",
+        "점퍼",
+        "바람막이"
+      ],
+      "base": {
+        "SPORTY": 4,
+        "STREET": 3,
+        "CASUAL": 2
+      }
+    },
+    {
+      "path": [
+        "아우터",
+        "점퍼",
+        "야상"
+      ],
+      "base": {
+        "AMEKAJI": 4,
+        "STREET": 3,
+        "CASUAL": 2
+      }
+    },
+    {
+      "path": [
+        "아우터",
+        "점퍼",
+        "플리스"
+      ],
+      "base": {
+        "CASUAL": 4,
+        "SPORTY": 3,
+        "AMEKAJI": 2
+      }
+    },
+    {
+      "path": [
+        "하의",
+        "데님",
+        "일반 데님"
+      ],
+      "base": {
+        "CASUAL": 4,
+        "AMEKAJI": 3,
+        "MINIMAL": 2,
+        "STREET": 1
+      }
+    },
+    {
+      "path": [
+        "하의",
+        "데님",
+        "생지 데님"
+      ],
+      "base": {
+        "AMEKAJI": 4,
+        "CASUAL": 3,
+        "CLASSIC": 2
+      }
+    },
+    {
+      "path": [
+        "하의",
+        "데님",
+        "워싱 데님"
+      ],
+      "base": {
+        "CASUAL": 4,
+        "STREET": 3,
+        "AMEKAJI": 2
+      }
+    },
+    {
+      "path": [
+        "하의",
+        "슬랙스",
+        "일반 슬랙스"
+      ],
+      "base": {
+        "MINIMAL": 4,
+        "BUSINESS_CASUAL": 3,
+        "FORMAL": 2,
+        "CLASSIC": 1
+      }
+    },
+    {
+      "path": [
+        "하의",
+        "슬랙스",
+        "밴딩 슬랙스"
+      ],
+      "base": {
+        "CASUAL": 4,
+        "BUSINESS_CASUAL": 3,
+        "MINIMAL": 2
+      }
+    },
+    {
+      "path": [
+        "하의",
+        "코튼 팬츠",
+        "치노팬츠"
+      ],
+      "base": {
+        "AMEKAJI": 4,
+        "CASUAL": 3,
+        "BUSINESS_CASUAL": 2,
+        "CLASSIC": 1
+      }
+    },
+    {
+      "path": [
+        "하의",
+        "코튼 팬츠",
+        "카고팬츠"
+      ],
+      "base": {
+        "STREET": 4,
+        "AMEKAJI": 3,
+        "SPORTY": 2
+      }
+    },
+    {
+      "path": [
+        "하의",
+        "트레이닝",
+        "스웨트팬츠"
+      ],
+      "base": {
+        "SPORTY": 4,
+        "CASUAL": 3,
+        "STREET": 2
+      }
+    },
+    {
+      "path": [
+        "하의",
+        "트레이닝",
+        "조거팬츠"
+      ],
+      "base": {
+        "SPORTY": 4,
+        "CASUAL": 3,
+        "STREET": 2
+      }
+    },
+    {
+      "path": [
+        "하의",
+        "반바지",
+        "데님 쇼츠"
+      ],
+      "base": {
+        "CASUAL": 4,
+        "STREET": 3,
+        "AMEKAJI": 2
+      }
+    },
+    {
+      "path": [
+        "하의",
+        "반바지",
+        "코튼 쇼츠"
+      ],
+      "base": {
+        "CASUAL": 4,
+        "SPORTY": 3
+      }
+    },
+    {
+      "path": [
+        "하의",
+        "반바지",
+        "버뮤다팬츠"
+      ],
+      "base": {
+        "CASUAL": 4,
+        "STREET": 3,
+        "MINIMAL": 2
+      }
+    },
+    {
+      "path": [
+        "하의",
+        "스커트",
+        "미니"
+      ],
+      "base": {
+        "FEMININE": 4,
+        "STREET": 3,
+        "CASUAL": 2
+      }
+    },
+    {
+      "path": [
+        "하의",
+        "스커트",
+        "미디"
+      ],
+      "base": {
+        "FEMININE": 4,
+        "MINIMAL": 3,
+        "CLASSIC": 2
+      }
+    },
+    {
+      "path": [
+        "하의",
+        "스커트",
+        "롱"
+      ],
+      "base": {
+        "FEMININE": 4,
+        "CLASSIC": 3,
+        "CASUAL": 2
+      }
+    },
+    {
+      "path": [
+        "신발",
+        "운동화",
+        "스니커즈"
+      ],
+      "base": {
+        "CASUAL": 4,
+        "SPORTY": 3,
+        "STREET": 2,
+        "MINIMAL": 1
+      }
+    },
+    {
+      "path": [
+        "신발",
+        "운동화",
+        "러닝화"
+      ],
+      "base": {
+        "SPORTY": 4,
+        "CASUAL": 3
+      }
+    },
+    {
+      "path": [
+        "신발",
+        "운동화",
+        "캔버스화"
+      ],
+      "base": {
+        "CASUAL": 4,
+        "AMEKAJI": 3,
+        "STREET": 2
+      }
+    },
+    {
+      "path": [
+        "신발",
+        "구두",
+        "더비슈즈"
+      ],
+      "base": {
+        "FORMAL": 4,
+        "CLASSIC": 3,
+        "BUSINESS_CASUAL": 2,
+        "MINIMAL": 1
+      }
+    },
+    {
+      "path": [
+        "신발",
+        "구두",
+        "로퍼"
+      ],
+      "base": {
+        "CLASSIC": 4,
+        "BUSINESS_CASUAL": 3,
+        "MINIMAL": 2,
+        "FORMAL": 1
+      }
+    },
+    {
+      "path": [
+        "신발",
+        "구두",
+        "옥스퍼드화"
+      ],
+      "base": {
+        "FORMAL": 4,
+        "CLASSIC": 3,
+        "BUSINESS_CASUAL": 2
+      }
+    },
+    {
+      "path": [
+        "신발",
+        "부츠",
+        "첼시부츠"
+      ],
+      "base": {
+        "MINIMAL": 4,
+        "CLASSIC": 3,
+        "CASUAL": 2
+      }
+    },
+    {
+      "path": [
+        "신발",
+        "부츠",
+        "워커"
+      ],
+      "base": {
+        "AMEKAJI": 4,
+        "STREET": 3,
+        "CASUAL": 2
+      }
+    },
+    {
+      "path": [
+        "신발",
+        "샌들",
+        "샌들"
+      ],
+      "base": {
+        "CASUAL": 4,
+        "FEMININE": 3
+      }
+    },
+    {
+      "path": [
+        "신발",
+        "샌들",
+        "슬리퍼"
+      ],
+      "base": {
+        "CASUAL": 4,
+        "SPORTY": 3
+      }
+    },
+    {
+      "path": [
+        "신발",
+        "샌들",
+        "쪼리"
+      ],
+      "base": {
+        "CASUAL": 4
+      }
+    },
+    {
+      "path": [
+        "일체형",
+        "원피스",
+        "미니"
+      ],
+      "base": {
+        "FEMININE": 4,
+        "CASUAL": 3,
+        "STREET": 2
+      }
+    },
+    {
+      "path": [
+        "일체형",
+        "원피스",
+        "미디"
+      ],
+      "base": {
+        "FEMININE": 4,
+        "CLASSIC": 3,
+        "BUSINESS_CASUAL": 2
+      }
+    },
+    {
+      "path": [
+        "일체형",
+        "원피스",
+        "롱"
+      ],
+      "base": {
+        "FEMININE": 4,
+        "CLASSIC": 3,
+        "CASUAL": 2
+      }
+    },
+    {
+      "path": [
+        "일체형",
+        "점프슈트",
+        "점프슈트"
+      ],
+      "base": {
+        "CASUAL": 4,
+        "AMEKAJI": 3,
+        "FEMININE": 2
+      }
+    },
+    {
+      "path": [
+        "일체형",
+        "점프슈트",
+        "오버롤"
+      ],
+      "base": {
+        "AMEKAJI": 4,
+        "CASUAL": 3
+      }
+    }
+  ]
+}

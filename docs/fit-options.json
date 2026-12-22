@@ -1,0 +1,529 @@
+{
+  "fitGroups": {
+    "UPPER": {
+      "SLIM": "슬림",
+      "REGULAR": "레귤러",
+      "SEMI_OVER": "세미오버",
+      "OVER": "오버",
+      "LOOSE": "루즈",
+      "UNKNOWN": "잘 모르겠어요"
+    },
+    "PANTS": {
+      "SKINNY": "스키니",
+      "SLIM": "슬림",
+      "STRAIGHT": "스트레이트",
+      "TAPERED": "테이퍼드",
+      "SEMI_WIDE": "세미와이드",
+      "WIDE": "와이드",
+      "BALLOON": "벌룬",
+      "UNKNOWN": "잘 모르겠어요"
+    },
+    "SKIRT": {
+      "H_LINE": "H라인",
+      "A_LINE": "A라인",
+      "FLARE": "플레어",
+      "UNKNOWN": "잘 모르겠어요"
+    },
+    "NONE": {
+      "NOT_APPLICABLE": "해당 없음"
+    }
+  },
+  "categories": [
+    {
+      "path": [
+        "상의",
+        "티셔츠",
+        "반팔티"
+      ],
+      "fitGroup": "UPPER"
+    },
+    {
+      "path": [
+        "상의",
+        "티셔츠",
+        "긴팔티"
+      ],
+      "fitGroup": "UPPER"
+    },
+    {
+      "path": [
+        "상의",
+        "티셔츠",
+        "민소매"
+      ],
+      "fitGroup": "UPPER"
+    },
+    {
+      "path": [
+        "상의",
+        "티셔츠",
+        "폴로티"
+      ],
+      "fitGroup": "UPPER"
+    },
+    {
+      "path": [
+        "상의",
+        "셔츠",
+        "기본 셔츠"
+      ],
+      "fitGroup": "UPPER"
+    },
+    {
+      "path": [
+        "상의",
+        "셔츠",
+        "옥스퍼드 셔츠"
+      ],
+      "fitGroup": "UPPER"
+    },
+    {
+      "path": [
+        "상의",
+        "셔츠",
+        "데님 셔츠"
+      ],
+      "fitGroup": "UPPER"
+    },
+    {
+      "path": [
+        "상의",
+        "셔츠",
+        "오버셔츠"
+      ],
+      "fitGroup": "UPPER"
+    },
+    {
+      "path": [
+        "상의",
+        "니트",
+        "라운드넥"
+      ],
+      "fitGroup": "UPPER"
+    },
+    {
+      "path": [
+        "상의",
+        "니트",
+        "브이넥"
+      ],
+      "fitGroup": "UPPER"
+    },
+    {
+      "path": [
+        "상의",
+        "니트",
+        "터틀넥"
+      ],
+      "fitGroup": "UPPER"
+    },
+    {
+      "path": [
+        "상의",
+        "니트",
+        "니트 베스트"
+      ],
+      "fitGroup": "UPPER"
+    },
+    {
+      "path": [
+        "상의",
+        "스웨트",
+        "맨투맨"
+      ],
+      "fitGroup": "UPPER"
+    },
+    {
+      "path": [
+        "상의",
+        "스웨트",
+        "후드티"
+      ],
+      "fitGroup": "UPPER"
+    },
+    {
+      "path": [
+        "상의",
+        "스웨트",
+        "후드집업"
+      ],
+      "fitGroup": "UPPER"
+    },
+    {
+      "path": [
+        "상의",
+        "가디건",
+        "기본 가디건"
+      ],
+      "fitGroup": "UPPER"
+    },
+    {
+      "path": [
+        "상의",
+        "가디건",
+        "집업 가디건"
+      ],
+      "fitGroup": "UPPER"
+    },
+    {
+      "path": [
+        "아우터",
+        "코트",
+        "싱글코트"
+      ],
+      "fitGroup": "UPPER"
+    },
+    {
+      "path": [
+        "아우터",
+        "코트",
+        "더블코트"
+      ],
+      "fitGroup": "UPPER"
+    },
+    {
+      "path": [
+        "아우터",
+        "코트",
+        "더플코트"
+      ],
+      "fitGroup": "UPPER"
+    },
+    {
+      "path": [
+        "아우터",
+        "코트",
+        "트렌치코트"
+      ],
+      "fitGroup": "UPPER"
+    },
+    {
+      "path": [
+        "아우터",
+        "자켓",
+        "블레이저"
+      ],
+      "fitGroup": "UPPER"
+    },
+    {
+      "path": [
+        "아우터",
+        "자켓",
+        "데님자켓"
+      ],
+      "fitGroup": "UPPER"
+    },
+    {
+      "path": [
+        "아우터",
+        "자켓",
+        "가죽자켓"
+      ],
+      "fitGroup": "UPPER"
+    },
+    {
+      "path": [
+        "아우터",
+        "자켓",
+        "봄버자켓"
+      ],
+      "fitGroup": "UPPER"
+    },
+    {
+      "path": [
+        "아우터",
+        "패딩",
+        "숏패딩"
+      ],
+      "fitGroup": "UPPER"
+    },
+    {
+      "path": [
+        "아우터",
+        "패딩",
+        "롱패딩"
+      ],
+      "fitGroup": "UPPER"
+    },
+    {
+      "path": [
+        "아우터",
+        "패딩",
+        "경량패딩"
+      ],
+      "fitGroup": "UPPER"
+    },
+    {
+      "path": [
+        "아우터",
+        "점퍼",
+        "바람막이"
+      ],
+      "fitGroup": "UPPER"
+    },
+    {
+      "path": [
+        "아우터",
+        "점퍼",
+        "야상"
+      ],
+      "fitGroup": "UPPER"
+    },
+    {
+      "path": [
+        "아우터",
+        "점퍼",
+        "플리스"
+      ],
+      "fitGroup": "UPPER"
+    },
+    {
+      "path": [
+        "하의",
+        "데님",
+        "일반 데님"
+      ],
+      "fitGroup": "PANTS"
+    },
+    {
+      "path": [
+        "하의",
+        "데님",
+        "생지 데님"
+      ],
+      "fitGroup": "PANTS"
+    },
+    {
+      "path": [
+        "하의",
+        "데님",
+        "워싱 데님"
+      ],
+      "fitGroup": "PANTS"
+    },
+    {
+      "path": [
+        "하의",
+        "슬랙스",
+        "일반 슬랙스"
+      ],
+      "fitGroup": "PANTS"
+    },
+    {
+      "path": [
+        "하의",
+        "슬랙스",
+        "밴딩 슬랙스"
+      ],
+      "fitGroup": "PANTS"
+    },
+    {
+      "path": [
+        "하의",
+        "코튼 팬츠",
+        "치노팬츠"
+      ],
+      "fitGroup": "PANTS"
+    },
+    {
+      "path": [
+        "하의",
+        "코튼 팬츠",
+        "카고팬츠"
+      ],
+      "fitGroup": "PANTS"
+    },
+    {
+      "path": [
+        "하의",
+        "트레이닝",
+        "스웨트팬츠"
+      ],
+      "fitGroup": "PANTS"
+    },
+    {
+      "path": [
+        "하의",
+        "트레이닝",
+        "조거팬츠"
+      ],
+      "fitGroup": "PANTS"
+    },
+    {
+      "path": [
+        "하의",
+        "반바지",
+        "데님 쇼츠"
+      ],
+      "fitGroup": "PANTS"
+    },
+    {
+      "path": [
+        "하의",
+        "반바지",
+        "코튼 쇼츠"
+      ],
+      "fitGroup": "PANTS"
+    },
+    {
+      "path": [
+        "하의",
+        "반바지",
+        "버뮤다팬츠"
+      ],
+      "fitGroup": "PANTS"
+    },
+    {
+      "path": [
+        "하의",
+        "스커트",
+        "미니"
+      ],
+      "fitGroup": "SKIRT"
+    },
+    {
+      "path": [
+        "하의",
+        "스커트",
+        "미디"
+      ],
+      "fitGroup": "SKIRT"
+    },
+    {
+      "path": [
+        "하의",
+        "스커트",
+        "롱"
+      ],
+      "fitGroup": "SKIRT"
+    },
+    {
+      "path": [
+        "신발",
+        "운동화",
+        "스니커즈"
+      ],
+      "fitGroup": "NONE"
+    },
+    {
+      "path": [
+        "신발",
+        "운동화",
+        "러닝화"
+      ],
+      "fitGroup": "NONE"
+    },
+    {
+      "path": [
+        "신발",
+        "운동화",
+        "캔버스화"
+      ],
+      "fitGroup": "NONE"
+    },
+    {
+      "path": [
+        "신발",
+        "구두",
+        "더비슈즈"
+      ],
+      "fitGroup": "NONE"
+    },
+    {
+      "path": [
+        "신발",
+        "구두",
+        "로퍼"
+      ],
+      "fitGroup": "NONE"
+    },
+    {
+      "path": [
+        "신발",
+        "구두",
+        "옥스퍼드화"
+      ],
+      "fitGroup": "NONE"
+    },
+    {
+      "path": [
+        "신발",
+        "부츠",
+        "첼시부츠"
+      ],
+      "fitGroup": "NONE"
+    },
+    {
+      "path": [
+        "신발",
+        "부츠",
+        "워커"
+      ],
+      "fitGroup": "NONE"
+    },
+    {
+      "path": [
+        "신발",
+        "샌들",
+        "샌들"
+      ],
+      "fitGroup": "NONE"
+    },
+    {
+      "path": [
+        "신발",
+        "샌들",
+        "슬리퍼"
+      ],
+      "fitGroup": "NONE"
+    },
+    {
+      "path": [
+        "신발",
+        "샌들",
+        "쪼리"
+      ],
+      "fitGroup": "NONE"
+    },
+    {
+      "path": [
+        "일체형",
+        "원피스",
+        "미니"
+      ],
+      "fitGroup": "NONE"
+    },
+    {
+      "path": [
+        "일체형",
+        "원피스",
+        "미디"
+      ],
+      "fitGroup": "NONE"
+    },
+    {
+      "path": [
+        "일체형",
+        "원피스",
+        "롱"
+      ],
+      "fitGroup": "NONE"
+    },
+    {
+      "path": [
+        "일체형",
+        "점프슈트",
+        "점프슈트"
+      ],
+      "fitGroup": "NONE"
+    },
+    {
+      "path": [
+        "일체형",
+        "점프슈트",
+        "오버롤"
+      ],
+      "fitGroup": "NONE"
+    }
+  ]
+}
