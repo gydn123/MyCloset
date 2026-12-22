@@ -1,0 +1,42 @@
+{
+  "seasons": [
+    {
+      "code": "SPRING",
+      "name": "봄"
+    },
+    {
+      "code": "SUMMER",
+      "name": "여름"
+    },
+    {
+      "code": "FALL",
+      "name": "가을"
+    },
+    {
+      "code": "WINTER",
+      "name": "겨울"
+    }
+  ],
+  "defaultsByWarmth": {
+    "1": [
+      "SUMMER"
+    ],
+    "2": [
+      "SPRING",
+      "SUMMER",
+      "FALL"
+    ],
+    "3": [
+      "SPRING",
+      "FALL"
+    ],
+    "4": [
+      "FALL",
+      "WINTER"
+    ],
+    "5": [
+      "WINTER"
+    ]
+  },
+  "withoutWarmth": []
+}

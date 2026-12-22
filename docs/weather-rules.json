@@ -1,0 +1,30 @@
+{
+  "version": "weather-0.9",
+  "dry": 10,
+  "conditions": [
+    "RAIN",
+    "SNOW"
+  ],
+  "fixedScores": {
+    "UNKNOWN": 5,
+    "WATER_REPELLENT": 8,
+    "WATERPROOF": 10
+  },
+  "noneByMaterial": {
+    "COTTON": 3,
+    "POLYESTER": 5,
+    "NYLON": 5,
+    "WOOL": 4,
+    "CASHMERE": 2,
+    "LINEN": 3,
+    "DENIM": 3,
+    "LEATHER": 3,
+    "SUEDE": 2,
+    "SILK": 2,
+    "ACRYLIC": 4,
+    "RAYON": 3,
+    "FLEECE": 4,
+    "OTHER": 5
+  },
+  "noneFallback": 5
+}

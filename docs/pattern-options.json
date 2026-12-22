@@ -1,0 +1,122 @@
+{
+  "patterns": [
+    {
+      "code": "SOLID",
+      "name": "무지",
+      "defaultStrength": 0,
+      "allowedStrengths": [
+        0
+      ]
+    },
+    {
+      "code": "STRIPE",
+      "name": "스트라이프",
+      "defaultStrength": 2,
+      "allowedStrengths": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "code": "CHECK",
+      "name": "체크",
+      "defaultStrength": 2,
+      "allowedStrengths": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "code": "DOT",
+      "name": "도트",
+      "defaultStrength": 2,
+      "allowedStrengths": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "code": "GRAPHIC",
+      "name": "그래픽·프린팅",
+      "defaultStrength": 3,
+      "allowedStrengths": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "code": "LOGO",
+      "name": "로고",
+      "defaultStrength": 1,
+      "allowedStrengths": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "code": "FLORAL",
+      "name": "플라워",
+      "defaultStrength": 2,
+      "allowedStrengths": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "code": "CAMOUFLAGE",
+      "name": "카모플라주",
+      "defaultStrength": 3,
+      "allowedStrengths": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "code": "ANIMAL",
+      "name": "애니멀",
+      "defaultStrength": 3,
+      "allowedStrengths": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "code": "ARGYLE",
+      "name": "아가일",
+      "defaultStrength": 2,
+      "allowedStrengths": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "code": "GEOMETRIC",
+      "name": "기하학",
+      "defaultStrength": 2,
+      "allowedStrengths": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "code": "OTHER",
+      "name": "기타",
+      "defaultStrength": 2,
+      "allowedStrengths": [
+        1,
+        2,
+        3
+      ]
+    }
+  ]
+}

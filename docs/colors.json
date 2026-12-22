@@ -1,0 +1,272 @@
+[
+  {
+    "code": "BLACK",
+    "name": "블랙",
+    "hex": "#18191C",
+    "hueGroup": "NEUTRAL",
+    "lightness": 10,
+    "saturation": 8,
+    "quickOrder": 1
+  },
+  {
+    "code": "CHARCOAL",
+    "name": "차콜",
+    "hex": "#41454B",
+    "hueGroup": "NEUTRAL",
+    "lightness": 27,
+    "saturation": 7,
+    "quickOrder": 4
+  },
+  {
+    "code": "GRAY",
+    "name": "그레이",
+    "hex": "#898D93",
+    "hueGroup": "NEUTRAL",
+    "lightness": 56,
+    "saturation": 4,
+    "quickOrder": 3
+  },
+  {
+    "code": "LIGHT_GRAY",
+    "name": "라이트그레이",
+    "hex": "#D4D6DA",
+    "hueGroup": "NEUTRAL",
+    "lightness": 84,
+    "saturation": 7,
+    "quickOrder": null
+  },
+  {
+    "code": "WHITE",
+    "name": "화이트",
+    "hex": "#FFFFFF",
+    "hueGroup": "NEUTRAL",
+    "lightness": 100,
+    "saturation": 0,
+    "quickOrder": 2
+  },
+  {
+    "code": "IVORY",
+    "name": "아이보리",
+    "hex": "#FAF5E7",
+    "hueGroup": "EARTH",
+    "lightness": 94,
+    "saturation": 66,
+    "quickOrder": 5
+  },
+  {
+    "code": "CREAM",
+    "name": "크림",
+    "hex": "#F1E2BF",
+    "hueGroup": "EARTH",
+    "lightness": 85,
+    "saturation": 64,
+    "quickOrder": null
+  },
+  {
+    "code": "BEIGE",
+    "name": "베이지",
+    "hex": "#D6BE99",
+    "hueGroup": "EARTH",
+    "lightness": 72,
+    "saturation": 43,
+    "quickOrder": 6
+  },
+  {
+    "code": "CAMEL",
+    "name": "카멜",
+    "hex": "#B88852",
+    "hueGroup": "EARTH",
+    "lightness": 52,
+    "saturation": 42,
+    "quickOrder": null
+  },
+  {
+    "code": "BROWN",
+    "name": "브라운",
+    "hex": "#744B35",
+    "hueGroup": "EARTH",
+    "lightness": 33,
+    "saturation": 37,
+    "quickOrder": 7
+  },
+  {
+    "code": "SKY_BLUE",
+    "name": "스카이블루",
+    "hex": "#A6D3F2",
+    "hueGroup": "BLUE",
+    "lightness": 80,
+    "saturation": 75,
+    "quickOrder": 9
+  },
+  {
+    "code": "BLUE",
+    "name": "블루",
+    "hex": "#366BCC",
+    "hueGroup": "BLUE",
+    "lightness": 51,
+    "saturation": 60,
+    "quickOrder": null
+  },
+  {
+    "code": "NAVY",
+    "name": "네이비",
+    "hex": "#1C2B49",
+    "hueGroup": "BLUE",
+    "lightness": 20,
+    "saturation": 45,
+    "quickOrder": 8
+  },
+  {
+    "code": "LIGHT_DENIM",
+    "name": "연청",
+    "hex": "#A4BDD1",
+    "hueGroup": "BLUE",
+    "lightness": 73,
+    "saturation": 33,
+    "quickOrder": null
+  },
+  {
+    "code": "MID_DENIM",
+    "name": "중청",
+    "hex": "#557DA1",
+    "hueGroup": "BLUE",
+    "lightness": 48,
+    "saturation": 31,
+    "quickOrder": 10
+  },
+  {
+    "code": "DARK_DENIM",
+    "name": "진청",
+    "hex": "#294660",
+    "hueGroup": "BLUE",
+    "lightness": 27,
+    "saturation": 40,
+    "quickOrder": null
+  },
+  {
+    "code": "MINT",
+    "name": "민트",
+    "hex": "#A3DAC6",
+    "hueGroup": "GREEN",
+    "lightness": 75,
+    "saturation": 43,
+    "quickOrder": null
+  },
+  {
+    "code": "GREEN",
+    "name": "그린",
+    "hex": "#348558",
+    "hueGroup": "GREEN",
+    "lightness": 36,
+    "saturation": 44,
+    "quickOrder": null
+  },
+  {
+    "code": "OLIVE",
+    "name": "올리브",
+    "hex": "#777B42",
+    "hueGroup": "GREEN",
+    "lightness": 37,
+    "saturation": 30,
+    "quickOrder": null
+  },
+  {
+    "code": "KHAKI",
+    "name": "카키",
+    "hex": "#787357",
+    "hueGroup": "GREEN",
+    "lightness": 41,
+    "saturation": 16,
+    "quickOrder": null
+  },
+  {
+    "code": "FOREST",
+    "name": "딥그린",
+    "hex": "#214C3E",
+    "hueGroup": "GREEN",
+    "lightness": 21,
+    "saturation": 39,
+    "quickOrder": null
+  },
+  {
+    "code": "PINK",
+    "name": "핑크",
+    "hex": "#F1B3C5",
+    "hueGroup": "RED",
+    "lightness": 82,
+    "saturation": 69,
+    "quickOrder": null
+  },
+  {
+    "code": "RED",
+    "name": "레드",
+    "hex": "#CF3642",
+    "hueGroup": "RED",
+    "lightness": 51,
+    "saturation": 61,
+    "quickOrder": null
+  },
+  {
+    "code": "BURGUNDY",
+    "name": "버건디",
+    "hex": "#762538",
+    "hueGroup": "RED",
+    "lightness": 30,
+    "saturation": 52,
+    "quickOrder": null
+  },
+  {
+    "code": "CORAL",
+    "name": "코랄",
+    "hex": "#EF8273",
+    "hueGroup": "WARM",
+    "lightness": 69,
+    "saturation": 79,
+    "quickOrder": null
+  },
+  {
+    "code": "ORANGE",
+    "name": "오렌지",
+    "hex": "#E37931",
+    "hueGroup": "WARM",
+    "lightness": 54,
+    "saturation": 76,
+    "quickOrder": null
+  },
+  {
+    "code": "MUSTARD",
+    "name": "머스타드",
+    "hex": "#C69B31",
+    "hueGroup": "WARM",
+    "lightness": 48,
+    "saturation": 60,
+    "quickOrder": null
+  },
+  {
+    "code": "YELLOW",
+    "name": "옐로우",
+    "hex": "#F3D55C",
+    "hueGroup": "WARM",
+    "lightness": 66,
+    "saturation": 86,
+    "quickOrder": null
+  },
+  {
+    "code": "LAVENDER",
+    "name": "라벤더",
+    "hex": "#C5B5E6",
+    "hueGroup": "PURPLE",
+    "lightness": 81,
+    "saturation": 49,
+    "quickOrder": null
+  },
+  {
+    "code": "PURPLE",
+    "name": "퍼플",
+    "hex": "#7752A0",
+    "hueGroup": "PURPLE",
+    "lightness": 47,
+    "saturation": 32,
+    "quickOrder": null
+  }
+]
