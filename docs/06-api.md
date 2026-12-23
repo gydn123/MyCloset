@@ -11,8 +11,9 @@ Axios의 baseURL은 /api다. 아래 표는 /api 뒤의 상대 경로만 표시�
 | GET / PUT | /me/preferences | preferenceType, regionCode, orderedStyleIds | 200 설정 |
 | GET | /catalog | 3단계 분류와 소분류별 허용·기본 역할, 색상, 계절, 핏, 스타일 등 | 200 선택지 |
 | POST | /images/presign | contentType, sizeBytes | 201 uploadId, putUrl, expiresAt |
-| GET | /products/search | brand, productCode 또는 productName | 200 items, 색상별 후보와 자동 입력 가능 속성 |
-| POST | /clothing | 등록 폼, imageType, 선택적 productToken 또는 uploadId | 201 id |
+| GET | /brands | 선택적 keyword, page, size | 200 활성 브랜드 목록 |
+| GET | /products/search | brandId 필수, productCode 또는 productName 선택, page, size | 200 items, 색상별 후보와 자동 입력 가능 속성 |
+| POST | /clothing | 등록 폼, registrationType, imageType, 필요 시 productId 또는 uploadId | 201 id |
 | GET | /clothing | categoryId, colorId, season, styleId, page, size | 200 items, total, categoryCounts |
 | GET | /clothing/{id} | 소유자 확인, 이미지 조회 URL 발급 | 200 상세 |
 | PUT | /clothing/{id} | 전체 수정 폼 및 선택적 이미지 교체 | 200 상세 |
@@ -29,6 +30,7 @@ S3 전송은 putUrl로 직접 PUT한다. 이 요청에 서비스용 Authorizatio
 
 ```json
 {
+  "registrationType": "CUSTOM",
   "name": "화이트 셔츠",
   "categoryId": 9,
   "typeCode": "UNISEX",
@@ -86,17 +88,25 @@ S3 전송은 putUrl로 직접 PUT한다. 이 요청에 서비스용 Authorizatio
 
 ## 상품 검색과 저장
 
-예시 요청은 GET /api/products/search?brand=Example&productCode=SH-01 이다. 아래는 실제 제휴처와 무관한 테스트 데이터다.
+GET /api/brands?keyword=예시 → GET /api/products/search?brandId=1&productCode=SH-01 순서로 호출한다. 아래는 개발 샘플을 빈 상품 테이블에 한 번 적재한 예시다. 실제 ID는 응답에서 읽는다.
 
 ```json
-{"items":[{"productToken":"demo-white","brand":"Example","productCode":"SH-01","productName":"옥스퍼드 셔츠","categoryId":9,"colorId":5,"material":null,"secondaryMaterial":null,"waterResistance":"UNKNOWN","imageUrl":"https://example.org/white.webp"}]}
+{"items":[
+{"productId":1,"brandId":1,"brand":"예시브랜드","productCode":"SH-01","variantCode":"WH","productName":"옥스퍼드 셔츠","categoryId":9,"colorId":5,"material":"COTTON","imageUrl":null},
+{"productId":2,"brandId":1,"brand":"예시브랜드","productCode":"SH-01","variantCode":"NV","productName":"옥스퍼드 셔츠","categoryId":9,"colorId":13,"material":"COTTON","imageUrl":null}
+],"total":2}
 ```
 
-- 검색 결과의 productToken은 서버가 발급한 임시 선택값이다. 외부 이미지 주소는 표시용이다. 저장 시 서버는 토큰으로 상품과 색상을 검증한다.
-- POST와 PUT 모두 DEFAULT는 업로드 없이 저장한다. PRODUCT는 새 상품 선택 시 productToken을 요구한다. UPLOAD는 새 사진에 uploadId를 요구한다. 기존 사진 유지 시 소유권을 확인한 뒤 연결을 유지한다.
-- 상품 정보와 직접 사진을 함께 쓰면 productToken과 uploadId를 모두 보낼 수 있다. 최종 속성에는 사용자 수정값을 반영한다.
-- 검색 결과가 없으면 200과 빈 배열, 제공처 장애 시 503을 반환한다. 토큰 만료 시 재검색 또는 기본 이미지 저장을 안내한다.
-- 목록·상세·추천의 의류별 표시 정보에는 imageType, imageUrl, categoryId, colorId, name을 포함한다. 기본 이미지는 imageUrl이 null이다.
+브랜드 등록 요청 예시다. 사진이 없는 상품도 등록할 수 있다.
+
+```json
+{"registrationType":"BRAND","productId":1,"imageType":"DEFAULT","name":"화이트 셔츠","categoryId":9,"typeCode":"UNISEX","colorId":5,"thickness":2,"warmth":2,"pattern":"SOLID","patternStrength":0,"fit":"REGULAR","roles":["INNER","MAIN_TOP"],"material":"COTTON"}
+```
+
+- POST와 PUT은 [등록 규칙](20-registration.md)을 따른다. 서버는 productId로 브랜드와 옵션을 재조회한다. 요청에서 임의 상품 URL이나 공유 데이터 변경을 받지 않는다.
+- CUSTOM은 productId가 없으며 customBrand, customProductCode를 선택 입력한다. PRODUCT 사진은 BRAND 전용이다. UPLOAD는 새 사진에 uploadId가 필요하고 기존 사진은 소유권을 확인한다.
+- 잘못된 조합은 400 INVALID_FIELD, 없는 상품은 404 PRODUCT_NOT_FOUND, 신규 연결 시 비활성 상품은 409 PRODUCT_UNAVAILABLE이다. 검색 결과가 없으면 200과 빈 목록을 반환한다.
+- 목록과 상세에서 상품 정보는 필요 시 LEFT JOIN으로 조회한다. 브랜드나 상품이 누락돼도 보유 의류를 숨기지 않는다. 표시 가능한 사진이 없으면 기본 이미지를 쓴다.
 
 ## 분류 API 계약
 
@@ -177,3 +187,15 @@ POST /api/clothing/style-suggestions는 저장 없이 실행한다. 기존 catal
 ## 회원 상태와 인증
 
 가입 시 email, password, nickname이 필수다. 중복 닉네임은 허용한다. 로그인과 갱신의 accessToken 유효기간은 1,800초이며 갱신 쿠키는 로그인에서 시작한 14일의 남은 기간만 사용한다. 로그인 기기별로 별도 세션을 생성한다. POST /auth/logout은 현재 로그인만 종료한다. DELETE /me는 본인 재인증 후 탈퇴로 전환하고 모든 갱신 세션을 폐기하며 성공 시 204를 반환한다. 실패한 갱신은 401, 인증된 상태에서 정지·탈퇴가 확인된 보호 요청은 403으로 처리한다. 자세한 규칙은 [회원 정책](17-account.md)을 따른다.
+
+## v0.14 패턴·소재 저장 매핑
+
+등록·수정·조회 JSON 키와 문자열 값은 유지한다. 서비스가 패턴·소재 코드와 ID를 상호 변환한다.
+
+| API | CLOTHING | 참조 |
+|---|---|---|
+| pattern | pattern_id | PATTERN_TYPE.id |
+| material | material_id | MATERIAL_TYPE.id |
+| secondaryMaterial | secondary_material_id | MATERIAL_TYPE.id |
+
+해당 코드를 찾지 못하거나 새로 선택한 코드가 비활성이면 400 INVALID_FIELD를 반환한다. 기존 의류에 저장된 비활성 항목을 그대로 유지하는 수정은 허용한다. 소재가 없으면 ID도 null이다. 추천 규칙은 조회한 코드로 평가한다.
