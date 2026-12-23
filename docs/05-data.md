@@ -9,6 +9,8 @@ erDiagram
   MEMBER ||--o{ MEMBER_STYLE : ranks
   STYLE ||--o{ MEMBER_STYLE : selected
   MEMBER ||--o{ CLOTHING : owns
+  BRAND ||--o{ PRODUCT : offers
+  PRODUCT o|--o{ CLOTHING : selected
   MATERIAL_TYPE o|--o{ CLOTHING : primary_material
   MATERIAL_TYPE o|--o{ CLOTHING : secondary_material
   PATTERN_TYPE ||--o{ CLOTHING : describes
@@ -30,29 +32,31 @@ erDiagram
 
 ## 주요 컬럼과 제약
 
-표에서 id는 해당 테이블의 PK, 참조 대상이 분명한 *_id는 FK다. 복합 키는 별도로 표시했다.
+관계선은 애플리케이션이 관리하는 논리 연결이다. 전체 테이블에 물리 외래 키를 선언하지 않는다. 각 테이블 안의 기본 키와 고유성, 값 범위 제약은 유지한다.
 
 | 테이블 | 주요 컬럼 | 필수 제약 또는 조회 기준 |
 |---|---|---|
 | MEMBER | id, nickname, preference_type, region_code, wardrobe_version, status, created_at, updated_at, deleted_at | 유형은 MALE, FEMALE, UNISEX 또는 미설정 |
 | LOGIN_ACCOUNT | id, member_id, provider, subject, password_hash | UNIQUE(provider, subject). EMAIL의 subject는 정규화한 이메일. 1차는 회원당 이메일 계정 하나, 해시 필수 |
 | REFRESH_SESSION | id, member_id, family_id, token_hash, expires_at, revoked_at | 해시 고유, 만료 또는 폐기된 세션은 갱신 불가 |
-| STYLE | id, code, name, active | code 고유, 초기 9개 |
+| STYLE | id, code, name, active, sort_order, created_at, updated_at | code 고유, 초기 9개 |
 | MEMBER_STYLE | member_id, style_id, priority | 복합 PK(member_id, style_id), 회원별 순위 고유, 1~3 |
-| CATEGORY | id, parent_id, code, name, depth, active, default_thickness, default_warmth | code 고유. 깊이 1은 부모 없음, 2와 3은 한 단계 위 부모 참조 |
-| WEAR_ROLE | id, code, name | 코드 고유, 초기 7개 |
-| CATEGORY_ROLE | category_id, role_id, is_default | 복합 PK(category_id, role_id). 소분류마다 기본 역할 1개 이상. is_default는 BIT |
-| COLOR | id, code, name, hex, hue_group, lightness, saturation, quick_order | code 고유, HEX는 CHAR(7), HSL 명도·채도는 0~100, 빠른 선택 순서는 선택값 |
-| PATTERN_TYPE | code, name, default_strength | code는 VARCHAR(20) PK, 강도는 TINYINT |
-| MATERIAL_TYPE | code, name | code는 VARCHAR(20) PK, 초기 14종 |
-| CLOTHING | id, member_id, category_id, name, type_code, color_id, secondary_color_id, thickness, warmth, season_mode, pattern, pattern_strength, fit, length_code, material, secondary_material, water_resistance, brand, product_code, product_name, product_provider, product_ref, image_type, image_url, size_label, memo, created_at, updated_at | 소분류만 참조. 목록 인덱스(member_id, category_id, id) |
-| CLOTHING_STYLE | clothing_id, style_id | 두 FK를 복합 PK로 설정 |
-| CLOTHING_ROLE | clothing_id, role_id, category_id | 두 FK를 복합 PK로 설정. 저장 시 허용 역할 검증 |
+| CATEGORY | id, parent_id, code, name, depth, active, default_thickness, default_warmth, fit_group, length_mode, length_group, fixed_length_code, sort_order, created_at, updated_at | 서비스에서 부모와 깊이를 확인 |
+| WEAR_ROLE | id, code, name, active, sort_order, created_at, updated_at | 코드 고유, 초기 7개 |
+| CATEGORY_ROLE | category_id, role_id, is_default | 복합 PK(category_id, role_id) |
+| COLOR | id, code, name, hex, hue_group, lightness, saturation, quick_order, active, sort_order, created_at, updated_at | code 고유, HEX는 CHAR(7), HSL 명도·채도는 0~100, 빠른 선택 순서는 선택값 |
+| PATTERN_TYPE | id, code, name, default_strength, active, sort_order, created_at, updated_at | id PK, code 고유. 무지 ID 1 고정 |
+| MATERIAL_TYPE | id, code, name, active, sort_order, created_at, updated_at | id PK, code 고유. 초기 14종 |
+| BRAND | id, code, name, active, sort_order, created_at, updated_at | 공용 브랜드 |
+| PRODUCT | id, brand_id, product_code, variant_code, name, category_id, color_id, material_id, secondary_material_id, attributes_json, image_url | 브랜드·품번·색상 옵션별 한 행 |
+| CLOTHING | id, member_id, category_id, name, type_code, color_id, secondary_color_id, thickness, warmth, season_mode, pattern_id, pattern_strength, fit, length_code, material_id, secondary_material_id, water_resistance, registration_type, product_id, custom_brand, custom_product_code, image_type, size_label, memo, created_at, updated_at | 한 벌마다 독립적으로 저장 |
+| CLOTHING_STYLE | clothing_id, style_id | 두 ID를 복합 PK로 설정 |
+| CLOTHING_ROLE | clothing_id, role_id | 복합 PK(clothing_id, role_id). 소분류 허용 역할은 서비스에서 검증 |
 | CLOTHING_SEASON | clothing_id, season_code | 복합 PK(clothing_id, season_code). SPRING, SUMMER, FALL, WINTER만 허용 |
 | IMAGE_UPLOAD | id, member_id, clothing_id, object_key, state, expires_at | 키 고유. 연결 전 clothing_id는 NULL, 연결 후에는 의류당 한 건만 허용하는 필터 인덱스 |
 | RULE_VERSION | id, version_name, active, published_at, config_json | 적용 시 활성 버전 하나만 선택 |
 | RULE_WEIGHT | version_id, factor, points | 복합 PK(version_id, factor). 활성화 전 합계 100 검증 |
-| COLOR_PAIR | version_id, color_a_id, color_b_id, score | 세 FK를 복합 PK로 사용. a ≤ b 순서, 0~10점 |
+| COLOR_PAIR | version_id, color_a_id, color_b_id, score | 세 ID를 복합 PK로 사용. a ≤ b 순서, 0~10점 |
 | REC_SESSION | id, member_id, version_id, wardrobe_version, conditions_json, expires_at | 조건에 날씨·지역·선호 순위 저장. 소유자와 만료 확인 |
 | REC_SEEN | session_id, combination_key | 복합 PK. 조합 키는 의류 ID를 오름차순으로 연결한 VARCHAR(128) |
 
@@ -65,17 +69,17 @@ erDiagram
 
 ## 이미지 출처와 저장 규칙
 
-CLOTHING.image_type은 필수이며 기본값은 DEFAULT다. 상품 식별 정보는 사진 선택과 별개로 유지한다. 품번은 여러 회원과 색상에서 공유할 수 있다.
+상품 사진은 PRODUCT.image_url에만 저장한다. CLOTHING.image_type은 필수이며 기본값은 DEFAULT다. 상품 식별 정보는 사진 선택과 별개로 유지한다. 품번은 여러 회원과 색상에서 공유할 수 있다.
 
 | 값 | 저장 기준 | 표시 방법 |
 |---|---|---|
-| DEFAULT | image_url 없음, 업로드 연결 없음 | 소분류와 대표색으로 공용 이미지 선택 |
+| DEFAULT | 상품 사진 미사용, 업로드 연결 없음 | 소분류와 대표색으로 공용 이미지 선택 |
 | PRODUCT | 제공처와 색상별 상품 참조 보관이 허용될 때 사용 | 저장이 허용된 URL 또는 제공처에서 다시 조회한 주소 사용 |
-| UPLOAD | image_url 없음, 본인 소유 IMAGE_UPLOAD 한 건 연결 | object_key로 임시 조회 주소 발급 |
+| UPLOAD | 본인 소유 IMAGE_UPLOAD 한 건 연결 | object_key로 임시 조회 주소 발급 |
 
 직접 사진의 키는 IMAGE_UPLOAD.object_key 한 곳에서 관리한다. 출처 교체 시 기존 연결을 같은 트랜잭션에서 해제하고 커밋 후 미사용 파일을 정리한다. 2차 자체 상품 DB에는 재사용이 허용된 정보만 수집한다.
 
-COLOR의 두 FK는 CLOTHING.color_id(필수)와 secondary_color_id(선택)다. CHECK (secondary_color_id IS NULL OR secondary_color_id <> color_id)를 적용한다. COLOR_PAIR 적재 시 코드로 ID를 조회한 뒤 작은 ID부터 정렬한다.
+COLOR의 두 연결 컬럼는 CLOTHING.color_id(필수)와 secondary_color_id(선택)다. CHECK (secondary_color_id IS NULL OR secondary_color_id <> color_id)를 적용한다. COLOR_PAIR 적재 시 코드로 ID를 조회한 뒤 작은 ID부터 정렬한다.
 
 ## 두께와 보온성 저장
 
@@ -93,24 +97,20 @@ CATEGORY에 length_mode, length_group, fixed_length_code를 추가한다. 세 �
 
 CLOTHING.length_code는 VARCHAR(20) NULL이다. 서비스가 분류별 허용 코드를 확인한다. 고정값은 CATEGORY에만 저장한다. 조회 시 FIXED이면 fixed_length_code, OPTIONAL이면 의류의 length_code, NONE이면 NULL을 반환한다. 선택 입력을 생략해도 레귤러로 대체하지 않는다.
 
-## 패턴 제약
+## 패턴과 소재 참조
 
-CLOTHING.pattern은 PATTERN_TYPE.code를 참조하는 VARCHAR(20) NOT NULL이고 pattern_strength는 TINYINT NOT NULL이다. 두 테이블에서 무지만 0이고 나머지는 1~3이다. 기본값 변경은 기존 옷에 소급하지 않는다.
+CLOTHING.pattern_id는 PATTERN_TYPE.id를 참조하는 BIGINT NOT NULL이다. 이 버전은 ID 1을 SOLID에 고정한다. 마스터와 의류 양쪽에 CHECK를 두어 코드 변경이나 직접 입력으로 무지의 강도 규칙이 깨지지 않도록 한다. 숫자 1은 애플리케이션이 임의로 대입하지 않는다. 패턴 코드로 해당 ID를 조회한다.
 
 ```sql
-CHECK ((pattern = 'SOLID' AND pattern_strength = 0)
-    OR (pattern <> 'SOLID' AND pattern_strength BETWEEN 1 AND 3))
+CHECK ((pattern_id = 1 AND pattern_strength = 0)
+    OR (pattern_id <> 1 AND pattern_strength BETWEEN 1 AND 3))
 ```
 
-PATTERN_TYPE에서는 위 식의 pattern과 pattern_strength 대신 code와 default_strength를 사용한다.
-
-## 소재와 방수 제약
-
-CLOTHING.material과 secondary_material은 MATERIAL_TYPE.code를 참조하는 VARCHAR(20) NULL이다. water_resistance는 VARCHAR(20) NOT NULL DEFAULT 'UNKNOWN'이다. 기존 material을 주 소재 필드로 유지한다.
+CLOTHING.material_id와 secondary_material_id는 MATERIAL_TYPE.id를 참조하는 BIGINT NULL이다. water_resistance는 VARCHAR(20) NOT NULL DEFAULT 'UNKNOWN'이다.
 
 ```sql
-CHECK (secondary_material IS NULL OR
-       (material IS NOT NULL AND secondary_material <> material))
+CHECK (secondary_material_id IS NULL OR
+       (material_id IS NOT NULL AND secondary_material_id <> material_id))
 ```
 
 ```sql
