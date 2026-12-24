@@ -5,6 +5,9 @@ spring:
   application:
     name: mycloset
 
+  config:
+    import: "optional:file:./.env[.properties]"
+
   datasource:
     driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
     url: "jdbc:sqlserver://${DB_HOST}:${DB_PORT};databaseName=${DB_NAME};encrypt=true;trustServerCertificate=true"
