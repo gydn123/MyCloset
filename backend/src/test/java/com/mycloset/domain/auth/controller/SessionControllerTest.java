@@ -4,6 +4,7 @@ import com.mycloset.domain.auth.dto.request.LoginRequest;
 import com.mycloset.domain.auth.service.IssuedTokens;
 import com.mycloset.domain.auth.service.LoginService;
 import com.mycloset.domain.auth.service.RefreshSessionService;
+import com.mycloset.domain.member.repository.MemberRepository;
 import com.mycloset.global.config.SecurityConfig;
 import com.mycloset.global.controller.CsrfController;
 import com.mycloset.global.exception.GlobalExceptionHandler;
@@ -14,6 +15,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
+import org.springframework.security.oauth2.jwt.JwtDecoder;
 import org.springframework.test.context.ContextConfiguration;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
@@ -27,6 +29,8 @@ import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
+// MVC 테스트에서는 JWT 검증기와 회원 조회를 격리한다. 작성일 2026-12-26
+@MockitoBean(types = {JwtDecoder.class, MemberRepository.class})
 @WebMvcTest(properties = "MYCLOSET_LOCAL_HTTP=false")
 @ContextConfiguration(classes = {
         SessionController.class, SecurityConfig.class, CsrfController.class, GlobalExceptionHandler.class
@@ -106,30 +110,11 @@ class SessionControllerTest {
         assertTrue(cookieHeader(response).contains("Max-Age=0;"));
     }
 
-    /**
-     * CSRF 토큰이 없는 요청을 차단하는지 검증한다.
-     *
-     * 작성일 2026-12-24
-     */
     @Test
     void missingCsrfStopsTheRequest() throws Exception {
-
-        // Refresh Token 쿠키만 포함한 POST 요청을 생성한다.
-        mvc.perform(
-                        post("/api/auth/refresh")
-                                .cookie(new Cookie("MC_REFRESH", "old"))
-                )
-
-                // HTTP 403 Forbidden 응답을 검증한다.
+        mvc.perform(post("/api/auth/refresh").cookie(new Cookie("MC_REFRESH", "old")))
                 .andExpect(status().isForbidden())
-
-                // 공통 에러 응답에 CSRF 오류 코드가 있는지 확인한다.
-                .andExpect(
-                        jsonPath("$.error.code")
-                                .value("CSRF_INVALID")
-                );
-
-        // 보안 필터에서 차단되어 서비스가 호출되지 않았는지 확인한다.
+                .andExpect(jsonPath("$.error.code").value("CSRF_INVALID"));
         verifyNoInteractions(sessions);
     }
 }

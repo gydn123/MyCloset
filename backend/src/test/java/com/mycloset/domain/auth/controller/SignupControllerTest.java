@@ -3,6 +3,7 @@ package com.mycloset.domain.auth.controller;
 import com.mycloset.domain.auth.dto.request.SignupRequest;
 import com.mycloset.domain.auth.dto.response.SignupResponse;
 import com.mycloset.domain.auth.service.SignupService;
+import com.mycloset.domain.member.repository.MemberRepository;
 import com.mycloset.global.config.SecurityConfig;
 import com.mycloset.global.controller.CsrfController;
 import com.mycloset.global.exception.BusinessException;
@@ -13,6 +14,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.http.MediaType;
+import org.springframework.security.oauth2.jwt.JwtDecoder;
 import org.springframework.test.context.ContextConfiguration;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
@@ -27,6 +29,8 @@ import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
+// MVC 테스트에서는 JWT 검증기와 회원 조회를 격리한다. 작성일 2026-12-26
+@MockitoBean(types = {JwtDecoder.class, MemberRepository.class})
 @WebMvcTest
 @ContextConfiguration(classes = {
         SignupController.class, CsrfController.class, SecurityConfig.class, GlobalExceptionHandler.class

@@ -1,5 +1,6 @@
 package com.mycloset.global.config;
 
+import com.mycloset.domain.member.repository.MemberRepository;
 import com.mycloset.global.controller.CsrfController;
 import jakarta.servlet.http.Cookie;
 import org.junit.jupiter.api.DisplayName;
@@ -10,7 +11,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
+import org.springframework.security.oauth2.jwt.JwtDecoder;
 import org.springframework.test.context.ContextConfiguration;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -23,6 +26,8 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
+// MVC 테스트에서는 JWT 검증기와 회원 조회를 격리한다. 작성일 2026-12-26
+@MockitoBean(types = {JwtDecoder.class, MemberRepository.class})
 @WebMvcTest
 @ContextConfiguration(classes = {
     SecurityConfig.class, CsrfController.class, SecurityConfigTest.ProbeController.class
