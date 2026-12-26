@@ -110,7 +110,6 @@ public class SessionController {
 
     /**
      * 현재 로그인 세션을 폐기하고 브라우저의 쿠키를 제거한다.
-     *
      * 작성일 2026-12-24
      *
      * @param raw Refresh Token 원본
@@ -119,29 +118,22 @@ public class SessionController {
      */
     @PostMapping("/logout")
     public ResponseEntity<Void> logout(
-
             // Refresh Token 쿠키를 가져온다.
             @CookieValue(name = COOKIE, required = false) String raw,
-
             // 현재 HTTP 요청 정보를 전달받는다.
             HttpServletRequest request
     ) {
-
         // DB에서 현재 로그인 묶음의 갱신 세션을 폐기한다.
         sessions.logout(raw);
-
         // HTTP 204 상태 코드를 설정한다.
         return ResponseEntity.noContent()
-
                 // 응답 캐시 저장을 방지한다.
                 .cacheControl(CacheControl.noStore())
-
                 // 쿠키의 유효기간을 0초로 설정해 제거한다.
                 .header(
                         HttpHeaders.SET_COOKIE,
                         cookie("", 0, request)
                 )
-
                 // 응답 본문 없이 HTTP 응답을 완성한다.
                 .build();
     }
