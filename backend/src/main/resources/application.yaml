@@ -25,3 +25,10 @@ spring:
 logging:
   level:
     org.hibernate.SQL: DEBUG
+
+mycloset:
+  jwt:
+    issuer: "https://auth.mycloset.example"
+    audience: "mycloset-api"
+    access-ttl: 30m
+    secret-base64: "${JWT_SECRET_BASE64:}"
